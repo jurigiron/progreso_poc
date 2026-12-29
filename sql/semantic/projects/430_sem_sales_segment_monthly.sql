@@ -14,15 +14,6 @@ WITH s AS (
     JOIN dim_project p ON p.project_id = t.project_id  -- N:1
     WHERE f.list_price_gtq IS NOT NULL
     GROUP BY f.sale_month, p.segment
-),
-o AS (
-    SELECT CAST(n.snapshot_month + INTERVAL 1 MONTH AS DATE) AS sale_month, p.segment, count(*) AS opening_available_units_count
-    FROM fct_unit_status_snapshot n
-    JOIN dim_unit u ON u.unit_id = n.unit_id  -- N:1
-    JOIN dim_typology t ON t.typology_id = u.typology_id  -- N:1
-    JOIN dim_project p ON p.project_id = t.project_id  -- N:1
-    WHERE n.unit_status = 'disponible'
-    GROUP BY 1, p.segment
 )
 SELECT coalesce(s.sale_month, o.sale_month) AS sale_month, coalesce(s.segment, o.segment) AS segment,
        coalesce(s.sales_count, 0) AS sales_count,
@@ -32,5 +23,5 @@ SELECT coalesce(s.sale_month, o.sale_month) AS sale_month, coalesce(s.segment, o
        coalesce(o.opening_available_units_count, 0) AS opening_available_units_count,
        safe_div(s.sales_count, o.opening_available_units_count) AS absorption_rate,
        1 - safe_div(s.closing_price_sum_gtq, s.list_price_sum_gtq) AS average_discount_rate
-FROM s FULL OUTER JOIN o ON o.sale_month = s.sale_month AND o.segment = s.segment
+FROM s FULL OUTER JOIN sem_opening_available_monthly o ON o.sale_month = s.sale_month AND o.segment = s.segment
 WHERE coalesce(s.sale_month, o.sale_month) <= (SELECT CAST(value AS DATE) FROM dq_config WHERE key = 'dataset_period_end_date');

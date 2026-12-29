@@ -7,18 +7,9 @@ WITH cfg AS (
     SELECT CAST((SELECT value FROM dq_config WHERE key = 'scenario_velocity_window_months') AS INTEGER) AS win,
            CAST((SELECT value FROM dq_config WHERE key = 'dataset_period_end_date') AS DATE) AS cutoff
 ),
-last_month AS (SELECT max(snapshot_month) AS m FROM fct_unit_status_snapshot),
 units AS (
     SELECT t.project_id, count(*) AS units_total_count
     FROM dim_unit u JOIN dim_typology t ON t.typology_id = u.typology_id GROUP BY t.project_id  -- N:1
-),
-avail AS (
-    SELECT t.project_id, count(*) AS available_units_count
-    FROM fct_unit_status_snapshot n
-    JOIN dim_unit u ON u.unit_id = n.unit_id  -- N:1
-    JOIN dim_typology t ON t.typology_id = u.typology_id  -- N:1
-    WHERE n.unit_status = 'disponible' AND n.snapshot_month = (SELECT m FROM last_month)
-    GROUP BY t.project_id
 ),
 sold AS (
     SELECT t.project_id, count(*) AS sales_count,
@@ -45,5 +36,5 @@ SELECT p.project_id, p.project_name, p.segment, p.zone_id, p.launch_date, p.proj
        1 - safe_div(s.closing_price_sum_gtq, s.list_price_sum_gtq) AS average_discount_rate
 FROM dim_project p
 JOIN units un ON un.project_id = p.project_id
-LEFT JOIN avail a ON a.project_id = p.project_id
+LEFT JOIN sem_project_available_last a ON a.project_id = p.project_id
 LEFT JOIN sold s ON s.project_id = p.project_id;

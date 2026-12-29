@@ -191,15 +191,15 @@ def render_markdown() -> str:
         f"`is_other_bucket` (fila \"Otros\": dimensión de categoría `{OTHER}`, tasas nulas, recalcular desde componentes) y "
         "`small_sample` (denominador menor que 30; nulo si la celda está suprimida). Las tasas se recalculan en el frontend "
         "sumando componentes (`ratios`): nunca se promedian porcentajes. Tasa nula = denominador 0 (\"Sin dato\").", "",
-        "No hay identificadores ni atributos por cliente. El resto de los archivos (`dq_*`, `filter_options`) son metadatos exentos de supresión.", "",
-        "| Archivo | Vista fuente | Grano | Medidas aditivas | Tasas (numerador / denominador) | Base de supresión | Filtros que aplican | No aplican |",
-        "|---|---|---|---|---|---|---|---|",
+        "No hay identificadores ni atributos por registro. El resto de los archivos (`dq_*`, `filter_options`) son metadatos exentos de supresión.", "",
+        "| Archivo | Vista fuente | Grano | Medidas aditivas | Snapshot (no se suman entre meses) | Tasas (numerador / denominador) | Base de supresión | Filtros que aplican | No aplican |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for c in CONTRACTS:
         ratios = "; ".join(f"`{n}` = ({' + '.join(('' if s > 0 else '-') + f'`{col}`' for col, s in r.numerator)})"
                            f"{' x ' + str(r.scale) if r.scale != 1 else ''} / `{r.denominator}`" for n, r in c.ratios.items()) or "-"
         out.append(f"| `{c.file}` | `{c.view}` | {', '.join(f'`{g}`' for g in c.grain)} | "
-                   f"{', '.join(f'`{m}`' for m in c.additive) or '-'} | {ratios} | {f'`{c.base}`' if c.base else 'exento'} | "
+                   f"{', '.join(f'`{m}`' for m in c.additive) or '-'} | {', '.join(f'`{m}`' for m in c.snapshot) or '-'} | {ratios} | {f'`{c.base}`' if c.base else 'exento'} | "
                    f"{', '.join(c.supported) or '-'} | {', '.join(c.not_applicable) or '-'} |")
     out += ["", "`manifest.json` lista los archivos con `sha256`, `content_sha256` (sin `generated_at`), filas, celdas suprimidas, "
             "conteos de fuente, resumen de calidad y parámetros de supresión.", "",

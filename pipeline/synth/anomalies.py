@@ -40,6 +40,7 @@ def inject(rng: random.Random, t: dict[str, list[dict]], cfg: dict) -> dict:
         s[i]["unit_id"] = _orphan("UNI", rng)
     for i in pool.take(n[2]):
         s[i]["sale_date"] = future()
+        s[i]["deed_date"] = None  # evita que la fecha futura dispare además la regla de orden
     for i in pool.take(n[3]):
         s[i]["closing_price_gtq"] = rng.choice([0.0, -float(rng.randint(1000, 90000))])
     for i in pool.take(n[4]):

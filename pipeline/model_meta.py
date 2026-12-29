@@ -13,13 +13,16 @@ from pathlib import Path
 
 import duckdb
 
-from .config import DEFAULT_DB_PATH, EVENT_DATES, FK_RULES, MART_OF, ROOT, SPEC, SQL_DIR
+from .config import DEFAULT_DB_PATH, FK_RULES, MART_OF, ROOT, SPEC, SQL_DIR
 from .contracts import CONTRACTS
 
 OUT = ROOT / "frontend" / "src" / "lib" / "model.json"
-DOMAIN = {"fct_sales": "Ventas", "fct_service_interactions": "Servicio", "fct_nbo_offers": "NBO",
-          "fct_nps_surveys": "Experiencia", "fct_speech_calls": "Experiencia"}
-DIM_KEYS = {"customer_id": "dim_customer", "channel_id": "dim_channel", "product_id": "dim_product"}
+DOMAIN = {"fct_unit_status_snapshot": "Inventario", "fct_sales": "Ventas", "fct_price_list": "Pricing", "fct_market_listing": "Mercado",
+          "fct_demand_signal": "Mercado", "fct_lead": "CRM", "fct_crm_stage_event": "CRM"}
+DIM_KEYS = {"unit_id": "dim_unit", "typology_id": "dim_typology", "competitor_id": "dim_competitor", "source_id": "dim_source",
+            "zone_id": "dim_zone", "channel_id": "dim_channel", "project_id": "dim_project"}
+TIME_COL = {"price_list": "valid_from", "unit_status_snapshots": "snapshot_month", "sales": "sale_date", "market_listings": "published_date",
+            "demand_signals": "signal_month", "leads": "created_date", "crm_stage_events": "event_date"}
 KPI_DOC = ROOT / "docs" / "kpi_dictionary.md"
 
 
@@ -40,7 +43,7 @@ def _marts(con: duckdb.DuckDBPyConnection) -> list[dict]:
             "domain": DOMAIN.get(name, "Conformada"),
             "grain": _grain(path.read_text(encoding="utf-8")),
             "pk": list(SPEC[table].pk) if table else ["date_day"],
-            "time_column": EVENT_DATES.get(table) if table else None,
+            "time_column": TIME_COL.get(table) if table else None,
             "source_csv": f"{table}.csv" if table else None,
             "source_table": table,
             "columns": [c for c, *_ in con.execute(f"DESCRIBE {name}").fetchall()],
@@ -55,9 +58,10 @@ def _edges(marts: list[dict]) -> list[dict]:
         if m["kind"] != "fact":
             continue
         for col, dim in DIM_KEYS.items():  # llaves a dimensiones conformadas (N:1)
-            if col in m["columns"]:
+            if col in m["columns"] and dim != m["id"]:
                 edges.append({"from": m["id"], "to": dim, "column": col, "kind": "dimension", "optional": False, "cardinality": "N:1"})
-        edges.append({"from": m["id"], "to": "dim_date", "column": m["time_column"], "kind": "dimension", "optional": False, "cardinality": "N:1"})
+        edges.append({"from": m["id"], "to": "dim_date", "column": m["time_column"], "kind": "dimension",
+                      "optional": False, "cardinality": "N:1"})
     inv = {v: k for k, v in MART_OF.items()}
     for child, col, parent, _ in FK_RULES:  # referencias entre hechos y entre dimensión y canal (no son uniones de hechos)
         c, p = MART_OF[child], MART_OF[parent]

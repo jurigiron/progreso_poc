@@ -1,7 +1,7 @@
 [project]
-name = "cei-poc-pipeline"
+name = "rem-poc-pipeline"
 version = "0.1.0"
-description = "Channel & Experience Intelligence: pipeline de datos sintéticos (POC conceptual no oficial de BAC)"
+description = "Real Estate Market Intelligence: pipeline de datos sintéticos (POC conceptual no oficial de Cementos Progreso)"
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=1.1,<3",
