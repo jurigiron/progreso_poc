@@ -1,0 +1,25 @@
+﻿project_id,project_name,segment,zone_id,launch_date,delivery_date,project_status
+PRJ-01,Altos de Aurora (demo),vivienda,ZN08,2022-01-04,2024-12-04,entrega
+PRJ-02,Altos de Cumbre (demo),vivienda,ZN03,2022-02-14,2024-10-14,entrega
+PRJ-03,Centro Comercial Ceiba (demo),comercio,ZN05,2022-03-20,2024-09-20,entrega
+PRJ-04,Torre Mirador (demo),oficinas,ZN03,2022-03-11,2024-09-11,entrega
+PRJ-05,Jardines de Sauce (demo),vivienda,ZN04,2022-04-04,2024-07-04,entrega
+PRJ-06,Torre Pinar (demo),oficinas,ZN02,2022-05-19,2024-05-19,entrega
+PRJ-07,Plaza Ejecutiva Ágora (demo),oficinas,ZN07,2022-11-15,2025-01-15,construcción
+PRJ-08,Vistas de Brisa (demo),vivienda,ZN03,2022-12-01,2025-08-01,construcción
+PRJ-09,Plaza Ejecutiva Roble (demo),oficinas,ZN03,2023-01-09,2025-01-09,construcción
+PRJ-10,Galerías Faro (demo),comercio,ZN02,2023-01-19,2025-06-19,construcción
+PRJ-11,Vistas de Lago (demo),vivienda,ZN05,2023-03-04,2026-05-04,construcción
+PRJ-12,Vistas de Cielo (demo),vivienda,ZN06,2023-04-04,2026-03-04,construcción
+PRJ-13,Jardines de Alameda (demo),vivienda,ZN07,2023-04-05,2026-04-05,construcción
+PRJ-14,Paseo Lumbre (demo),comercio,ZN07,2023-06-06,2025-12-06,construcción
+PRJ-15,Plaza Naranjo (demo),comercio,ZN02,2023-06-09,2025-07-09,construcción
+PRJ-16,Paseo Quetzal (demo),comercio,ZN09,2023-08-11,2026-07-11,construcción
+PRJ-17,Jardines de Ribera (demo),vivienda,ZN05,2023-10-18,2026-06-18,construcción
+PRJ-18,Plaza Ejecutiva Sendero (demo),oficinas,ZN02,2023-11-09,2026-09-09,construcción
+PRJ-19,Torres Tilo (demo),vivienda,ZN02,2023-12-09,2026-11-09,construcción
+PRJ-20,Torre Umbral (demo),oficinas,ZN10,2024-03-04,2027-05-04,construcción
+PRJ-21,Jardines de Valle (demo),vivienda,ZN03,2024-03-09,2026-07-09,construcción
+PRJ-22,Torre Zenit (demo),oficinas,ZN04,2024-06-01,2027-08-01,construcción
+PRJ-23,Centro Comercial Olivo (demo),comercio,ZN03,2024-06-06,2026-11-06,construcción
+PRJ-24,Altos de Horizonte (demo),vivienda,ZN01,2024-07-02,2026-10-02,preventa

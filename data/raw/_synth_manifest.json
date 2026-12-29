@@ -1,0 +1,273 @@
+{
+  "anomalies": [
+    {
+      "column": "sale_id",
+      "count": 11,
+      "description": "PK duplicada",
+      "rule_id": "DQ-PK-sales",
+      "table": "sales"
+    },
+    {
+      "column": "unit_id",
+      "count": 11,
+      "description": "FK huérfana",
+      "rule_id": "DQ-FK-sales-unit_id",
+      "table": "sales"
+    },
+    {
+      "column": "sale_date",
+      "count": 11,
+      "description": "Fecha futura",
+      "rule_id": "DQ-DATE-future-sales",
+      "table": "sales"
+    },
+    {
+      "column": "closing_price_gtq",
+      "count": 11,
+      "description": "Precio de cierre no positivo",
+      "rule_id": "DQ-RNG-sales-price",
+      "table": "sales"
+    },
+    {
+      "column": "deed_date",
+      "count": 11,
+      "description": "Escritura anterior a la reserva",
+      "rule_id": "DQ-DATE-order-sales",
+      "table": "sales"
+    },
+    {
+      "column": "listing_id",
+      "count": 27,
+      "description": "PK duplicada",
+      "rule_id": "DQ-PK-market_listings",
+      "table": "market_listings"
+    },
+    {
+      "column": "competitor_id",
+      "count": 27,
+      "description": "FK huérfana",
+      "rule_id": "DQ-FK-market_listings-competitor_id",
+      "table": "market_listings"
+    },
+    {
+      "column": "list_price_gtq",
+      "count": 27,
+      "description": "Precio de lista no positivo",
+      "rule_id": "DQ-RNG-market_listings-price",
+      "table": "market_listings"
+    },
+    {
+      "column": "withdrawn_date",
+      "count": 26,
+      "description": "Retiro anterior a la publicación",
+      "rule_id": "DQ-DATE-order-market_listings",
+      "table": "market_listings"
+    },
+    {
+      "column": "area_m2",
+      "count": 26,
+      "description": "Área no positiva",
+      "rule_id": "DQ-RNG-market_listings-area",
+      "table": "market_listings"
+    },
+    {
+      "column": "lead_id",
+      "count": 56,
+      "description": "PK duplicada",
+      "rule_id": "DQ-PK-leads",
+      "table": "leads"
+    },
+    {
+      "column": "channel_id",
+      "count": 56,
+      "description": "FK huérfana",
+      "rule_id": "DQ-FK-leads-channel_id",
+      "table": "leads"
+    },
+    {
+      "column": "created_date",
+      "count": 56,
+      "description": "Fecha futura",
+      "rule_id": "DQ-DATE-future-leads",
+      "table": "leads"
+    },
+    {
+      "column": "segment",
+      "count": 56,
+      "description": "Categoría fuera de perfil",
+      "rule_id": "DQ-CAT-leads-segment",
+      "table": "leads"
+    },
+    {
+      "column": "channel_id",
+      "count": 56,
+      "description": "Nulo en obligatorio",
+      "rule_id": "DQ-NUL-leads-channel_id",
+      "table": "leads"
+    },
+    {
+      "column": "event_id",
+      "count": 184,
+      "description": "PK duplicada",
+      "rule_id": "DQ-PK-crm_stage_events",
+      "table": "crm_stage_events"
+    },
+    {
+      "column": "lead_id",
+      "count": 184,
+      "description": "FK huérfana",
+      "rule_id": "DQ-FK-crm_stage_events-lead_id",
+      "table": "crm_stage_events"
+    },
+    {
+      "column": "event_date",
+      "count": 184,
+      "description": "Fecha futura",
+      "rule_id": "DQ-DATE-future-crm_stage_events",
+      "table": "crm_stage_events"
+    },
+    {
+      "column": "stage",
+      "count": 184,
+      "description": "Categoría fuera de perfil",
+      "rule_id": "DQ-CAT-crm_stage_events-stage",
+      "table": "crm_stage_events"
+    },
+    {
+      "column": "loss_reason",
+      "count": 183,
+      "description": "perdido sin motivo",
+      "rule_id": "DQ-CON-crm-lost-reason",
+      "table": "crm_stage_events"
+    },
+    {
+      "column": "snapshot_id",
+      "count": 379,
+      "description": "PK duplicada",
+      "rule_id": "DQ-PK-unit_status_snapshots",
+      "table": "unit_status_snapshots"
+    },
+    {
+      "column": "unit_id",
+      "count": 379,
+      "description": "FK huérfana",
+      "rule_id": "DQ-FK-unit_status_snapshots-unit_id",
+      "table": "unit_status_snapshots"
+    },
+    {
+      "column": "unit_status",
+      "count": 379,
+      "description": "Categoría fuera de perfil",
+      "rule_id": "DQ-CAT-unit_status_snapshots-unit_status",
+      "table": "unit_status_snapshots"
+    },
+    {
+      "column": "snapshot_month",
+      "count": 379,
+      "description": "Mes futuro",
+      "rule_id": "DQ-DATE-future-unit_status_snapshots",
+      "table": "unit_status_snapshots"
+    },
+    {
+      "column": "snapshot_month",
+      "count": 378,
+      "description": "Nulo en obligatorio",
+      "rule_id": "DQ-NUL-unit_status_snapshots-snapshot_month",
+      "table": "unit_status_snapshots"
+    }
+  ],
+  "base_stats": {
+    "channels": 7,
+    "competitors": 8,
+    "crm_stage_events": 45933,
+    "demand_signals": 1080,
+    "leads": 14000,
+    "lost_leads": 13223,
+    "market_listings": 6672,
+    "market_sources": 6,
+    "price_list": 182,
+    "projects": 24,
+    "reservas_crm": 749,
+    "sales": 2773,
+    "sold_units": 2773,
+    "total_units": 4527,
+    "typologies": 84,
+    "unit_status_snapshots": 94711,
+    "units": 4527,
+    "zones": 10
+  },
+  "disclaimer": "Datos sintéticos — Proyecto conceptual no oficial de Cementos Progreso",
+  "effects": {
+    "annual_price_drift": 0.045,
+    "base_ppm2_comercio": 21500,
+    "base_ppm2_oficinas": 17500,
+    "base_ppm2_vivienda": 11500,
+    "demand_sales_coupling": 0.8
+  },
+  "files": {
+    "channels.csv": {
+      "rows": 7,
+      "sha256": "4cc68425b378df1ea21010cc03f55c3861dc0ca7fdc14c337e6fbd9ab6188360"
+    },
+    "competitors.csv": {
+      "rows": 8,
+      "sha256": "514fe409535c23ecda441f98c6db58a607a301e9a13104ce81b1a4774e7a0884"
+    },
+    "crm_stage_events.csv": {
+      "rows": 46117,
+      "sha256": "b06447c78457dd708ac7dedfd6fbc4740cb4a1f77fc7171fc666e01ca8f64227"
+    },
+    "demand_signals.csv": {
+      "rows": 1080,
+      "sha256": "54b6f9ac34b2c77ce2932b1c17f60e594527e9cabd5a2a5b1b6e6aa33a89119b"
+    },
+    "leads.csv": {
+      "rows": 14056,
+      "sha256": "63d89334deed6872c59c9d8862abba13cd8a421e9103af153c30d970e10ecc54"
+    },
+    "market_listings.csv": {
+      "rows": 6699,
+      "sha256": "8861e9abe1a89ac30740ffcddfb7619d4d8bc859213794303211e9802716f975"
+    },
+    "market_sources.csv": {
+      "rows": 6,
+      "sha256": "6c35078c205611d1abfd4aaef75148d49727a8177eca9c610046183f1dfd9988"
+    },
+    "price_list.csv": {
+      "rows": 182,
+      "sha256": "e634ec902720f0f2b3622996e7f2e9a4f7003f98ff722e166d828af592d49a7e"
+    },
+    "projects.csv": {
+      "rows": 24,
+      "sha256": "7b345a659f360af93e3117b2963c595bcc4507fc7afc233707f2e90441a7cabb"
+    },
+    "sales.csv": {
+      "rows": 2784,
+      "sha256": "ac06b537e326d40b34972709b7e65152fe7587140582b6de688bd3a26f58f5e4"
+    },
+    "typologies.csv": {
+      "rows": 84,
+      "sha256": "82d25d174478da493de4fb1766f6c7bc1a2bb6adf4fb7f239c845260a3b59b9c"
+    },
+    "unit_status_snapshots.csv": {
+      "rows": 95090,
+      "sha256": "d367207b89b7e954e6b97bc87aff424358eff8399b75549b5eea97db69da9668"
+    },
+    "units.csv": {
+      "rows": 4527,
+      "sha256": "c5a9b32dc7bc6eece083cdc57ba904d860a0521246f346c123cc9ad782597609"
+    },
+    "zones.csv": {
+      "rows": 10,
+      "sha256": "768cfd7442f40d057ae9ed7add9c275bf7f846e139dbde463e7bd6d7627888e3"
+    }
+  },
+  "generator_version": "1.0.0",
+  "period": {
+    "dim_date_end_date": "2024-12-31",
+    "period_end_date": "2024-12-31",
+    "period_start_date": "2022-01-01"
+  },
+  "seed": 20250601,
+  "synthetic": true
+}

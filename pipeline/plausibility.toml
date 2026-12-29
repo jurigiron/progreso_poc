@@ -1,0 +1,37 @@
+# Configuración de la POC. Datos 100 % sintéticos.
+# Son supuestos del proyecto, NO políticas ni parámetros de Cementos Progreso ni de ninguna empresa real.
+[dataset]
+period_start_date = "2022-01-01"
+period_end_date = "2024-12-31"
+dim_date_end_date = "2024-12-31"
+[dq]
+max_anomaly_share = 0.02          # umbral de reglas WARNING (proporción de filas afectadas)
+[plausibility]
+price_gtq_min = 1
+price_gtq_max = 50000000
+area_m2_min = 10
+area_m2_max = 2000
+index_min = 0
+index_max = 400
+[export]
+min_cell_size = 10
+small_sample_threshold = 30
+schema_version = 1
+[scenarios]                       # SIMULADOS: supuestos visibles en la UI y en el JSON
+elasticity_simulated = -1.2       # elasticidad precio de la demanda supuesta (no estimada de datos)
+horizon_months = 12
+velocity_window_months = 6
+price_changes_pct = [-10, -5, 0, 5, 10]
+[synth]
+seed = 20250601
+generator_version = "1.0.0"
+anomaly_share = 0.02              # fracción de registros con anomalía por tabla (5 tipos, conteo exacto)
+n_projects = 24
+n_listings_per_month = 170
+n_leads = 14000
+[synth.effects]                   # artefactos del generador, no evidencia real
+base_ppm2_vivienda = 11500
+base_ppm2_oficinas = 17500
+base_ppm2_comercio = 21500
+annual_price_drift = 0.045
+demand_sales_coupling = 0.8       # la absorción del generador sigue al índice de demanda simulado

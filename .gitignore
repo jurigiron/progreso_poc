@@ -1,0 +1,32 @@
+# Artefactos generados (reconstruibles con python -m pipeline.build)
+data/processed/
+*.duckdb
+*.duckdb.wal
+*.wal
+*.log
+
+# Entornos y dependencias
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secretos y configuración local (el ejemplo sí se versiona)
+.env
+.env.*
+!.env.example
+
+# Despliegue y sistema
+.vercel
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Exportación en curso y respaldo transitorio del intercambio atómico
+data/exports.tmp/
+data/exports.previous/
+# Copia local del steering del proyecto anterior (referencia privada, no se publica)
+.kiro/archive_vana_steering/
+frontend/dist/

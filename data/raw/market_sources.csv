@@ -1,0 +1,7 @@
+﻿source_id,source_name,update_frequency_days,last_update_date,reliability_rating
+SRC01,Portal de anuncios (demo),1,2024-12-31,B
+SRC02,Boletín semanal de oferta (demo),7,2024-12-26,A
+SRC03,Sondeo de campo mensual (demo),30,2024-12-10,A
+SRC04,Registro de corredores (demo),30,2024-10-18,C
+SRC05,Panel trimestral de constructoras (demo),90,2024-11-21,B
+SRC06,Agregador de listados (demo),15,2024-12-22,C
