@@ -186,7 +186,7 @@ export default function About() {
     <Page eyebrow="Caso de estudio" title="Sobre el proyecto" subtitle="Caso conceptual para el puesto de Coordinador de Inteligencia de Negocio: cómo se construye una cadena analítica confiable del mercado inmobiliario, los proyectos propios y el CRM, de los datos al tablero.">
       <nav aria-label="Secciones" className="flex flex-wrap gap-2 text-sm">
         {[['caso', 'El caso'], ['arquitectura', 'Arquitectura'], ['modelo', 'Modelo estrella'], ['kpi', 'KPI de punta a punta'], ['calidad', 'Calidad y confianza'], ['tecnologia', 'Tecnología'], ['kiro', 'Kiro e IA'], ['crm', 'Liderazgo del CRM'], ['brief', 'Executive brief']].map(([id, l]) => (
-          <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-navy-900 hover:text-white">{l}</a>
+          <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-brand-700 hover:text-white">{l}</a>
         ))}
       </nav>
       <Section id="caso" title="El caso">

@@ -31,27 +31,27 @@ export function DisclaimerBar() {
 export function Header({ page, go }: { page: PageId; go: (p: PageId) => void }) {
   const [open, setOpen] = useState(false)
   return (
-    <header className="no-print bg-navy-950 text-slate-300 lg:sticky lg:top-8 lg:flex lg:h-[calc(100vh-2rem)] lg:w-72 lg:flex-none lg:flex-col lg:overflow-y-auto">
+    <header className="no-print border-r border-brand-100 bg-brand-50 text-slate-700 lg:sticky lg:top-8 lg:flex lg:h-[calc(100vh-2rem)] lg:w-72 lg:flex-none lg:flex-col lg:overflow-y-auto">
       <div className="flex items-start justify-between gap-3 px-5 py-4 lg:flex-col lg:py-6">
         <div className="flex min-w-0 flex-col gap-4">
-          <div className="inline-flex w-fit max-w-full flex-col gap-1.5 rounded-xl bg-white p-3 shadow-lg shadow-black/30">
+          <div className="inline-flex w-fit max-w-full flex-col gap-1.5 rounded-xl border border-brand-200 bg-white p-3 shadow-sm">
             <Logo />
             <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-tight tracking-wide text-amber-950" data-testid="brand-disclaimer">
               {BRAND_NOTICE}
             </span>
           </div>
           <div className="min-w-0">
-            <h1 className="text-lg font-semibold leading-tight tracking-tight text-white">Real Estate Market Intelligence</h1>
-            <p className="mt-1.5 text-xs text-slate-300" data-testid="credit">{CREDIT}</p>
-            <p className="mt-1.5 inline-block rounded-md bg-white/10 px-2 py-1 text-[11px] font-medium leading-snug text-slate-100" data-testid="credit-tag">{CREDIT_TAG}</p>
+            <h1 className="text-lg font-semibold leading-tight tracking-tight text-brand-800">Real Estate Market Intelligence</h1>
+            <p className="mt-1.5 text-xs text-slate-600" data-testid="credit">{CREDIT}</p>
+            <p className="mt-1.5 inline-block rounded-md bg-brand-100 px-2 py-1 text-[11px] font-medium leading-snug text-brand-900" data-testid="credit-tag">{CREDIT_TAG}</p>
           </div>
         </div>
-        <button type="button" className="rounded-lg border border-white/20 p-2 text-white lg:hidden" aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen((o) => !o)}>
+        <button type="button" className="rounded-lg border border-brand-300 p-2 text-brand-800 lg:hidden" aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen((o) => !o)}>
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
       <nav id="main-nav" aria-label="Principal" className={`${open ? 'block' : 'hidden'} px-3 pb-5 lg:block`}>
-        <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Navegación</p>
+        <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-700">Navegación</p>
         <ul className="flex flex-col gap-1">
           {PAGES.map((p) => {
             const Icon = ICONS[p.id]
@@ -62,7 +62,7 @@ export function Header({ page, go }: { page: PageId; go: (p: PageId) => void }) 
                   href={`#/${p.id}`}
                   aria-current={active ? 'page' : undefined}
                   onClick={(e) => { e.preventDefault(); go(p.id); setOpen(false) }}
-                  className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-brand-700 text-white shadow-lg shadow-brand-700/30' : 'text-slate-300 hover:bg-white/10 hover:text-white'}`}
+                  className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-brand-700 text-white shadow-lg shadow-brand-700/30' : 'text-slate-700 hover:bg-brand-100 hover:text-brand-900'}`}
                 >
                   <Icon className="h-4 w-4 flex-none" aria-hidden /> {p.label}
                 </a>
@@ -102,9 +102,9 @@ export function Page({ title, subtitle, eyebrow = 'Real Estate Market Intelligen
   const range = options && filters.from ? `${monthShort(filters.from)} – ${monthShort(filters.to)}` : null
   return (
     <main className="min-w-0 px-4 pb-10 pt-6 sm:px-8" id="contenido">
-      <div className="rise relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-brand-800 p-6 text-white sm:p-8">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl" aria-hidden />
+      <div className="rise relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 p-6 text-white sm:p-8">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-300/30 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-brand-400/20 blur-3xl" aria-hidden />
         <p className="relative text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-200">{eyebrow}</p>
         <h2 className="relative mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
         <p className="relative mt-2 max-w-3xl text-sm leading-relaxed text-slate-200">{subtitle}</p>
