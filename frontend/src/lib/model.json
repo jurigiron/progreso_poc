@@ -1,0 +1,1032 @@
+{
+ "note": "Generado por `python -m pipeline.model_meta`. No editar a mano.",
+ "sources": [
+  {
+   "id": "zones.csv",
+   "table": "zones",
+   "pk": [
+    "zone_id"
+   ],
+   "columns": [
+    "zone_id",
+    "zone_name",
+    "municipality"
+   ],
+   "optional": []
+  },
+  {
+   "id": "channels.csv",
+   "table": "channels",
+   "pk": [
+    "channel_id"
+   ],
+   "columns": [
+    "channel_id",
+    "channel_name",
+    "is_digital"
+   ],
+   "optional": []
+  },
+  {
+   "id": "competitors.csv",
+   "table": "competitors",
+   "pk": [
+    "competitor_id"
+   ],
+   "columns": [
+    "competitor_id",
+    "competitor_name"
+   ],
+   "optional": []
+  },
+  {
+   "id": "market_sources.csv",
+   "table": "market_sources",
+   "pk": [
+    "source_id"
+   ],
+   "columns": [
+    "source_id",
+    "source_name",
+    "update_frequency_days",
+    "last_update_date",
+    "reliability_rating"
+   ],
+   "optional": []
+  },
+  {
+   "id": "projects.csv",
+   "table": "projects",
+   "pk": [
+    "project_id"
+   ],
+   "columns": [
+    "project_id",
+    "project_name",
+    "segment",
+    "zone_id",
+    "launch_date",
+    "delivery_date",
+    "project_status"
+   ],
+   "optional": []
+  },
+  {
+   "id": "typologies.csv",
+   "table": "typologies",
+   "pk": [
+    "typology_id"
+   ],
+   "columns": [
+    "typology_id",
+    "project_id",
+    "typology_name",
+    "area_m2",
+    "bedrooms"
+   ],
+   "optional": [
+    "bedrooms"
+   ]
+  },
+  {
+   "id": "units.csv",
+   "table": "units",
+   "pk": [
+    "unit_id"
+   ],
+   "columns": [
+    "unit_id",
+    "typology_id",
+    "floor_level"
+   ],
+   "optional": []
+  },
+  {
+   "id": "price_list.csv",
+   "table": "price_list",
+   "pk": [
+    "price_list_id"
+   ],
+   "columns": [
+    "price_list_id",
+    "typology_id",
+    "valid_from",
+    "valid_to",
+    "list_price_gtq"
+   ],
+   "optional": [
+    "valid_to"
+   ]
+  },
+  {
+   "id": "unit_status_snapshots.csv",
+   "table": "unit_status_snapshots",
+   "pk": [
+    "snapshot_id"
+   ],
+   "columns": [
+    "snapshot_id",
+    "unit_id",
+    "snapshot_month",
+    "unit_status"
+   ],
+   "optional": []
+  },
+  {
+   "id": "sales.csv",
+   "table": "sales",
+   "pk": [
+    "sale_id"
+   ],
+   "columns": [
+    "sale_id",
+    "unit_id",
+    "sale_date",
+    "deed_date",
+    "closing_price_gtq"
+   ],
+   "optional": [
+    "deed_date"
+   ]
+  },
+  {
+   "id": "market_listings.csv",
+   "table": "market_listings",
+   "pk": [
+    "listing_id"
+   ],
+   "columns": [
+    "listing_id",
+    "competitor_id",
+    "source_id",
+    "zone_id",
+    "segment",
+    "area_m2",
+    "list_price_gtq",
+    "published_date",
+    "withdrawn_date"
+   ],
+   "optional": [
+    "withdrawn_date"
+   ]
+  },
+  {
+   "id": "demand_signals.csv",
+   "table": "demand_signals",
+   "pk": [
+    "signal_id"
+   ],
+   "columns": [
+    "signal_id",
+    "signal_month",
+    "zone_id",
+    "segment",
+    "demand_index_simulated"
+   ],
+   "optional": []
+  },
+  {
+   "id": "leads.csv",
+   "table": "leads",
+   "pk": [
+    "lead_id"
+   ],
+   "columns": [
+    "lead_id",
+    "created_date",
+    "channel_id",
+    "zone_id",
+    "segment",
+    "budget_range",
+    "contact_token"
+   ],
+   "optional": [
+    "zone_id",
+    "segment",
+    "budget_range"
+   ]
+  },
+  {
+   "id": "crm_stage_events.csv",
+   "table": "crm_stage_events",
+   "pk": [
+    "event_id"
+   ],
+   "columns": [
+    "event_id",
+    "lead_id",
+    "event_date",
+    "stage",
+    "loss_reason"
+   ],
+   "optional": [
+    "loss_reason"
+   ]
+  }
+ ],
+ "marts": [
+  {
+   "id": "dim_date",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por día natural del periodo del dataset (dataset_period_start_date a dim_date_end_date). Clave: date_day.",
+   "pk": [
+    "date_day"
+   ],
+   "time_column": null,
+   "source_csv": null,
+   "source_table": null,
+   "columns": [
+    "date_day",
+    "month_start_date",
+    "quarter_start_date",
+    "year_number",
+    "month_number",
+    "month_name_es",
+    "is_weekend"
+   ]
+  },
+  {
+   "id": "dim_zone",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por zona (zone_id). Dimensión conforme (geografía genérica).",
+   "pk": [
+    "zone_id"
+   ],
+   "time_column": null,
+   "source_csv": "zones.csv",
+   "source_table": "zones",
+   "columns": [
+    "zone_id",
+    "zone_name",
+    "municipality"
+   ]
+  },
+  {
+   "id": "dim_channel",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por canal de captación del CRM (channel_id).",
+   "pk": [
+    "channel_id"
+   ],
+   "time_column": null,
+   "source_csv": "channels.csv",
+   "source_table": "channels",
+   "columns": [
+    "channel_id",
+    "channel_name",
+    "is_digital"
+   ]
+  },
+  {
+   "id": "dim_competitor",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por competidor ficticio (competitor_id).",
+   "pk": [
+    "competitor_id"
+   ],
+   "time_column": null,
+   "source_csv": "competitors.csv",
+   "source_table": "competitors",
+   "columns": [
+    "competitor_id",
+    "competitor_name"
+   ]
+  },
+  {
+   "id": "dim_source",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por fuente de mercado ficticia (source_id).",
+   "pk": [
+    "source_id"
+   ],
+   "time_column": null,
+   "source_csv": "market_sources.csv",
+   "source_table": "market_sources",
+   "columns": [
+    "source_id",
+    "source_name",
+    "update_frequency_days",
+    "last_update_date",
+    "reliability_rating"
+   ]
+  },
+  {
+   "id": "dim_project",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por proyecto propio ficticio (project_id).",
+   "pk": [
+    "project_id"
+   ],
+   "time_column": null,
+   "source_csv": "projects.csv",
+   "source_table": "projects",
+   "columns": [
+    "project_id",
+    "project_name",
+    "segment",
+    "zone_id",
+    "launch_date",
+    "delivery_date",
+    "project_status"
+   ]
+  },
+  {
+   "id": "dim_typology",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por tipología de un proyecto (typology_id). current_list_price_gtq = precio de lista vigente al corte (atributo actual;",
+   "pk": [
+    "typology_id"
+   ],
+   "time_column": null,
+   "source_csv": "typologies.csv",
+   "source_table": "typologies",
+   "columns": [
+    "typology_id",
+    "project_id",
+    "typology_name",
+    "area_m2",
+    "bedrooms",
+    "current_list_price_gtq"
+   ]
+  },
+  {
+   "id": "dim_unit",
+   "kind": "dimension",
+   "domain": "Conformada",
+   "grain": "1 fila por unidad de inventario (unit_id). Dimensión degenerada de inventario.",
+   "pk": [
+    "unit_id"
+   ],
+   "time_column": null,
+   "source_csv": "units.csv",
+   "source_table": "units",
+   "columns": [
+    "unit_id",
+    "typology_id",
+    "floor_level"
+   ]
+  },
+  {
+   "id": "fct_price_list",
+   "kind": "fact",
+   "domain": "Pricing",
+   "grain": "1 fila por versión de precio de lista de una tipología (price_list_id). Vigencia [valid_from, valid_to]; valid_to nulo = vigente.",
+   "pk": [
+    "price_list_id"
+   ],
+   "time_column": "valid_from",
+   "source_csv": "price_list.csv",
+   "source_table": "price_list",
+   "columns": [
+    "price_list_id",
+    "typology_id",
+    "valid_from",
+    "valid_to",
+    "list_price_gtq",
+    "is_current"
+   ]
+  },
+  {
+   "id": "fct_unit_status_snapshot",
+   "kind": "fact",
+   "domain": "Inventario",
+   "grain": "1 fila por unidad y mes (snapshot_id): estado al cierre del mes. SNAPSHOT: nunca se suma entre meses.",
+   "pk": [
+    "snapshot_id"
+   ],
+   "time_column": "snapshot_month",
+   "source_csv": "unit_status_snapshots.csv",
+   "source_table": "unit_status_snapshots",
+   "columns": [
+    "snapshot_id",
+    "unit_id",
+    "snapshot_month",
+    "unit_status",
+    "list_price_gtq"
+   ]
+  },
+  {
+   "id": "fct_sales",
+   "kind": "fact",
+   "domain": "Ventas",
+   "grain": "1 fila por venta (sale_id) válida: reserva de una unidad. Tiempo: sale_date (reserva).",
+   "pk": [
+    "sale_id"
+   ],
+   "time_column": "sale_date",
+   "source_csv": "sales.csv",
+   "source_table": "sales",
+   "columns": [
+    "sale_id",
+    "unit_id",
+    "sale_date",
+    "sale_month",
+    "deed_date",
+    "closing_price_gtq",
+    "list_price_gtq"
+   ]
+  },
+  {
+   "id": "fct_market_listing",
+   "kind": "fact",
+   "domain": "Mercado",
+   "grain": "1 fila por listado observado de la competencia (listing_id). Precio de lista publicado, no de cierre.",
+   "pk": [
+    "listing_id"
+   ],
+   "time_column": "published_date",
+   "source_csv": "market_listings.csv",
+   "source_table": "market_listings",
+   "columns": [
+    "listing_id",
+    "competitor_id",
+    "source_id",
+    "zone_id",
+    "segment",
+    "area_m2",
+    "list_price_gtq",
+    "published_date",
+    "published_month",
+    "withdrawn_date",
+    "withdrawn_month"
+   ]
+  },
+  {
+   "id": "fct_demand_signal",
+   "kind": "fact",
+   "domain": "Mercado",
+   "grain": "1 fila por mes, zona y segmento (signal_id). demand_index_simulated es un índice SIMULADO (base 100).",
+   "pk": [
+    "signal_id"
+   ],
+   "time_column": "signal_month",
+   "source_csv": "demand_signals.csv",
+   "source_table": "demand_signals",
+   "columns": [
+    "signal_id",
+    "signal_month",
+    "zone_id",
+    "segment",
+    "demand_index_simulated"
+   ]
+  },
+  {
+   "id": "fct_lead",
+   "kind": "fact",
+   "domain": "CRM",
+   "grain": "1 fila por lead válido (lead_id), con las fechas de hito del recorrido (pivote de sus eventos válidos de staging).",
+   "pk": [
+    "lead_id"
+   ],
+   "time_column": "created_date",
+   "source_csv": "leads.csv",
+   "source_table": "leads",
+   "columns": [
+    "lead_id",
+    "created_date",
+    "created_month",
+    "channel_id",
+    "zone_id",
+    "segment",
+    "budget_range",
+    "contact_token",
+    "is_complete",
+    "is_duplicate",
+    "contacted_date",
+    "visit_date",
+    "proposal_date",
+    "reservation_date",
+    "deed_date",
+    "lost_date",
+    "loss_reason"
+   ]
+  },
+  {
+   "id": "fct_crm_stage_event",
+   "kind": "fact",
+   "domain": "CRM",
+   "grain": "1 fila por cambio de etapa válido (event_id). days_in_stage = días hasta el siguiente evento del mismo lead (nulo en el último).",
+   "pk": [
+    "event_id"
+   ],
+   "time_column": "event_date",
+   "source_csv": "crm_stage_events.csv",
+   "source_table": "crm_stage_events",
+   "columns": [
+    "event_id",
+    "lead_id",
+    "event_date",
+    "event_month",
+    "stage",
+    "loss_reason",
+    "days_in_stage"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "dim_project",
+   "to": "dim_zone",
+   "column": "zone_id",
+   "kind": "reference",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "dim_typology",
+   "to": "dim_project",
+   "column": "project_id",
+   "kind": "reference",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "dim_unit",
+   "to": "dim_typology",
+   "column": "typology_id",
+   "kind": "reference",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_crm_stage_event",
+   "to": "dim_date",
+   "column": "event_date",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_crm_stage_event",
+   "to": "fct_lead",
+   "column": "lead_id",
+   "kind": "reference",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_demand_signal",
+   "to": "dim_date",
+   "column": "signal_month",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_demand_signal",
+   "to": "dim_zone",
+   "column": "zone_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_lead",
+   "to": "dim_channel",
+   "column": "channel_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_lead",
+   "to": "dim_date",
+   "column": "created_date",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_lead",
+   "to": "dim_zone",
+   "column": "zone_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_market_listing",
+   "to": "dim_competitor",
+   "column": "competitor_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_market_listing",
+   "to": "dim_date",
+   "column": "published_date",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_market_listing",
+   "to": "dim_source",
+   "column": "source_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_market_listing",
+   "to": "dim_zone",
+   "column": "zone_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_price_list",
+   "to": "dim_date",
+   "column": "valid_from",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_price_list",
+   "to": "dim_typology",
+   "column": "typology_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_sales",
+   "to": "dim_date",
+   "column": "sale_date",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_sales",
+   "to": "dim_unit",
+   "column": "unit_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_unit_status_snapshot",
+   "to": "dim_date",
+   "column": "snapshot_month",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  },
+  {
+   "from": "fct_unit_status_snapshot",
+   "to": "dim_unit",
+   "column": "unit_id",
+   "kind": "dimension",
+   "optional": false,
+   "cardinality": "N:1"
+  }
+ ],
+ "views": [
+  {
+   "id": "sem_market_supply_monthly",
+   "domain": "market",
+   "marts": [
+    "dim_date",
+    "dim_zone",
+    "fct_market_listing"
+   ],
+   "uses_dq": false,
+   "json": "market_supply_monthly.json",
+   "kpis": [
+    "active_listings_count",
+    "new_listings_count",
+    "price_per_m2_gtq",
+    "price_per_m2_mom_change",
+    "average_days_on_market",
+    "active_listings_share"
+   ],
+   "grain": "1 fila por mes, zona y segmento con al menos 1 listado activo al cierre del mes (oferta observada de la competencia)."
+  },
+  {
+   "id": "sem_market_competitors_monthly",
+   "domain": "market",
+   "marts": [
+    "dim_competitor",
+    "dim_date",
+    "fct_market_listing"
+   ],
+   "uses_dq": false,
+   "json": "market_competitors_monthly.json",
+   "kpis": [
+    "price_per_m2_gtq"
+   ],
+   "grain": "1 fila por mes, competidor y segmento con al menos 1 listado activo al cierre del mes."
+  },
+  {
+   "id": "sem_own_offer_monthly",
+   "domain": "market",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_unit_status_snapshot"
+   ],
+   "uses_dq": false,
+   "json": "own_offer_monthly.json",
+   "kpis": [
+    "own_price_per_m2_gtq",
+    "price_position_ratio"
+   ],
+   "grain": "1 fila por mes (snapshot), zona y segmento del proyecto, con al menos 1 unidad disponible al cierre del mes."
+  },
+  {
+   "id": "sem_demand_signals_simulated_monthly",
+   "domain": "market",
+   "marts": [
+    "dim_zone",
+    "fct_demand_signal"
+   ],
+   "uses_dq": false,
+   "json": "demand_signals_simulated_monthly.json",
+   "kpis": [
+    "average_demand_index_simulated"
+   ],
+   "grain": "1 fila por mes, zona y segmento. Índice de demanda SIMULADO (base 100), generado sintéticamente; no es demanda real."
+  },
+  {
+   "id": "sem_market_sources",
+   "domain": "market",
+   "marts": [
+    "dim_source",
+    "dim_zone",
+    "fct_market_listing"
+   ],
+   "uses_dq": true,
+   "json": "market_sources.json",
+   "kpis": [
+    "freshness_ratio",
+    "source_coverage_rate"
+   ],
+   "grain": "1 fila por fuente de mercado (source_id), a la fecha de corte del dataset (dataset_period_end_date)."
+  },
+  {
+   "id": "sem_opening_available_monthly",
+   "domain": "projects",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_unit_status_snapshot"
+   ],
+   "uses_dq": false,
+   "json": null,
+   "kpis": [],
+   "grain": "1 fila por mes de venta y segmento: unidades disponibles al INICIO del mes = SNAPSHOT de cierre del mes anterior (un solo mes)."
+  },
+  {
+   "id": "sem_inventory_monthly",
+   "domain": "projects",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_unit_status_snapshot"
+   ],
+   "uses_dq": false,
+   "json": "inventory_monthly.json",
+   "kpis": [
+    "available_units_count"
+   ],
+   "grain": "1 fila por mes (snapshot) y segmento. SNAPSHOT: todas las columnas *_units_count son el estado al cierre del mes y no se suman entre meses."
+  },
+  {
+   "id": "sem_inventory_by_project_monthly",
+   "domain": "projects",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_unit_status_snapshot"
+   ],
+   "uses_dq": false,
+   "json": "inventory_by_project_monthly.json",
+   "kpis": [],
+   "grain": "1 fila por mes (snapshot) y proyecto. SNAPSHOT: todas las columnas *_units_count son el estado al cierre del mes y no se suman entre meses."
+  },
+  {
+   "id": "sem_sales_segment_monthly",
+   "domain": "projects",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_sales"
+   ],
+   "uses_dq": true,
+   "json": "sales_segment_monthly.json",
+   "kpis": [
+    "sales_count",
+    "absorption_rate",
+    "average_discount_rate"
+   ],
+   "grain": "1 fila por mes de venta (reserva) y segmento."
+  },
+  {
+   "id": "sem_sales_zone_monthly",
+   "domain": "projects",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_sales"
+   ],
+   "uses_dq": false,
+   "json": "sales_zone_monthly.json",
+   "kpis": [],
+   "grain": "1 fila por mes de venta (reserva) y zona. Ventas, precio de cierre y de lista vigente (misma población)."
+  },
+  {
+   "id": "sem_project_available_last",
+   "domain": "projects",
+   "marts": [
+    "dim_typology",
+    "dim_unit",
+    "fct_unit_status_snapshot"
+   ],
+   "uses_dq": false,
+   "json": null,
+   "kpis": [],
+   "grain": "1 fila por proyecto con unidades disponibles en el ÚLTIMO snapshot (un solo mes). SNAPSHOT: no se suma entre meses."
+  },
+  {
+   "id": "sem_project_summary",
+   "domain": "projects",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_sales"
+   ],
+   "uses_dq": true,
+   "json": "project_summary.json",
+   "kpis": [
+    "months_of_inventory",
+    "sales_velocity",
+    "sell_through_rate"
+   ],
+   "grain": "1 fila por proyecto (project_id) en todo el periodo. Sin dimensión de tiempo: el filtro de mes no aplica."
+  },
+  {
+   "id": "sem_typology_summary",
+   "domain": "projects",
+   "marts": [
+    "dim_project",
+    "dim_typology",
+    "dim_unit",
+    "fct_unit_status_snapshot"
+   ],
+   "uses_dq": false,
+   "json": "typology_summary.json",
+   "kpis": [
+    "current_price_per_m2_gtq"
+   ],
+   "grain": "1 fila por tipología (typology_id). Catálogo de producto: m², recámaras, precio de lista vigente (no de cierre) y unidades."
+  },
+  {
+   "id": "sem_pricing_scenarios_simulated",
+   "domain": "projects",
+   "marts": [],
+   "uses_dq": true,
+   "json": "pricing_scenarios_simulated.json",
+   "kpis": [
+    "projected_units_sold_simulated",
+    "projected_revenue_gtq_simulated"
+   ],
+   "grain": "1 fila por proyecto y escenario de precio (price_change_pct: -10, -5, 0, 5, 10). ESCENARIO SIMULADO, no ingreso real."
+  },
+  {
+   "id": "sem_crm_funnel_channel_monthly",
+   "domain": "crm",
+   "marts": [
+    "dim_channel",
+    "fct_lead"
+   ],
+   "uses_dq": false,
+   "json": "crm_funnel_channel_monthly.json",
+   "kpis": [
+    "leads_count",
+    "contact_rate",
+    "visit_rate",
+    "proposal_rate",
+    "reservation_rate",
+    "deed_rate",
+    "global_reservation_rate",
+    "average_lead_to_reservation_days",
+    "lost_rate"
+   ],
+   "grain": "1 fila por mes de creación del lead (cohorte), canal y segmento de interés ('sin_dato' si falta)."
+  },
+  {
+   "id": "sem_crm_funnel_zone_monthly",
+   "domain": "crm",
+   "marts": [
+    "fct_lead"
+   ],
+   "uses_dq": false,
+   "json": "crm_funnel_zone_monthly.json",
+   "kpis": [
+    "global_reservation_rate"
+   ],
+   "grain": "1 fila por mes de creación del lead (cohorte) y zona de interés ('sin_dato' si falta). Mismo embudo por cohorte que el de canal."
+  },
+  {
+   "id": "sem_crm_loss_reasons_monthly",
+   "domain": "crm",
+   "marts": [
+    "fct_lead"
+   ],
+   "uses_dq": false,
+   "json": "crm_loss_reasons_monthly.json",
+   "kpis": [
+    "lost_count"
+   ],
+   "grain": "1 fila por mes de creación del lead (cohorte) y motivo de pérdida. Solo leads perdidos."
+  },
+  {
+   "id": "sem_crm_quality_monthly",
+   "domain": "crm",
+   "marts": [
+    "dim_channel",
+    "fct_lead"
+   ],
+   "uses_dq": false,
+   "json": "crm_quality_monthly.json",
+   "kpis": [
+    "complete_rate",
+    "duplicate_rate"
+   ],
+   "grain": "1 fila por mes de creación del lead y canal. Calidad de datos del CRM."
+  },
+  {
+   "id": "sem_crm_activity_monthly",
+   "domain": "crm",
+   "marts": [
+    "fct_crm_stage_event"
+   ],
+   "uses_dq": false,
+   "json": "crm_activity_monthly.json",
+   "kpis": [
+    "average_days_in_stage"
+   ],
+   "grain": "1 fila por mes del evento y etapa. Actividad comercial y tiempo en etapa (días hasta el siguiente evento del lead)."
+  },
+  {
+   "id": "sem_dq_results",
+   "domain": "metadata",
+   "marts": [],
+   "uses_dq": true,
+   "json": "dq_results.json",
+   "kpis": [],
+   "grain": "1 fila por regla de calidad de datos (rule_id) con su resultado PASS/FAIL. Sin datos a nivel registro."
+  },
+  {
+   "id": "sem_dq_metrics",
+   "domain": "metadata",
+   "marts": [],
+   "uses_dq": true,
+   "json": "dq_metrics.json",
+   "kpis": [],
+   "grain": "1 fila por caso valido informativo (metric_id): se reporta, no es error ni se excluye."
+  },
+  {
+   "id": "sem_dq_exception_counts",
+   "domain": "metadata",
+   "marts": [],
+   "uses_dq": true,
+   "json": "dq_exception_counts.json",
+   "kpis": [],
+   "grain": "1 fila por regla (rule_id) x columna con el conteo de registros afectados. Sin identificadores de registro."
+  },
+  {
+   "id": "sem_filter_options",
+   "domain": "metadata",
+   "marts": [
+    "dim_channel",
+    "dim_competitor",
+    "dim_date",
+    "dim_project",
+    "dim_zone"
+   ],
+   "uses_dq": false,
+   "json": "filter_options.json",
+   "kpis": [],
+   "grain": "1 fila por filtro (filter_name) x valor (filter_value). Opciones de los filtros del dashboard."
+  }
+ ]
+}

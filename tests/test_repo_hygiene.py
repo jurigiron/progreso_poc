@@ -79,5 +79,5 @@ def test_vercel_config_and_lockfile_are_consistent():  # lección 9
 def test_no_real_company_data_or_logo_assets_are_committed():
     brand = ROOT / "frontend" / "public" / "brand"
     assert not brand.exists() or all(p.name in {"logo.png", "logo.svg", "README.md"} for p in brand.iterdir())
-    palette = (ROOT / "frontend" / "src" / "theme" / "tokens.ts").read_text(encoding="utf-8") if (ROOT / "frontend" / "src" / "theme" / "tokens.ts").exists() else ""
+    palette = (ROOT / "frontend" / "src" / "theme" / "tokens.css").read_text(encoding="utf-8") if (ROOT / "frontend" / "src" / "theme" / "tokens.css").exists() else ""
     assert "#5B94FF".lower() not in palette.lower()

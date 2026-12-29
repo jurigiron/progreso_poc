@@ -50,6 +50,6 @@ Interfaz y explicaciones en **español**. Identificadores técnicos en inglés. 
 Datos reales, ventas de cemento o materiales, rentabilidad, costos, márgenes, ML real, autenticación, backend, escritura de datos, `.xlsx` (requiere dependencia: se pregunta antes), cualquier funcionalidad no aprobada.
 
 ## Marca
-Paleta **estimada** (no verificada: el sitio de empleo se renderiza con JavaScript y no se pudo obtener una captura): primario `#00703C`, acento `#019117`, azul marino `#123556`, texto `#223344`, grises `#5F6062` `#828282` `#999999` `#D8D8D8`. `#5B94FF` **no** es color de marca. Todos los colores salen de tokens en `frontend/src/theme/tokens.ts` y `index.css`.
+Paleta **estimada** (no verificada: el sitio de empleo se renderiza con JavaScript y no se pudo obtener una captura): primario `#00703C`, acento `#019117`, azul marino `#123556`, texto `#223344`, grises `#5F6062` `#828282` `#999999` `#D8D8D8`. `#5B94FF` **no** es color de marca. Todos los colores salen de tokens en `frontend/src/theme/tokens.css` y `index.css`.
 
 Todo hallazgo es una **demostración con datos sintéticos**, no una conclusión sobre desempeño real.

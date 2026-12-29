@@ -1,0 +1,52 @@
+/* ÚNICO archivo de colores del proyecto. Paleta ESTIMADA (no verificada contra el sitio de empleo, que se renderiza con JavaScript):
+   primario #00703C, acento #019117, azul marino #123556, texto #223344, grises #5F6062 / #828282 / #999999 / #D8D8D8.
+   Cambia aquí los valores; el resto del código solo usa estos tokens. El azul del borde del editor de la plataforma de empleos NO es color de marca. Proyecto no oficial. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* marca */
+  --color-brand-50: #ecf7f1;
+  --color-brand-100: #d4eee0;
+  --color-brand-200: #a8dcc1;
+  --color-brand-300: #74c49c;
+  --color-brand-400: #3fa874;
+  --color-brand-500: #019117;
+  --color-brand-600: #00803a;
+  --color-brand-700: #00703c;
+  --color-brand-800: #005a30;
+  --color-brand-900: #0a3d2a;
+  --color-navy-700: #1b4770;
+  --color-navy-800: #16406a;
+  --color-navy-900: #123556;
+  --color-navy-950: #0b2239;
+  /* neutros (sustituyen la escala slate de Tailwind) */
+  --color-slate-50: #f6f7f8;
+  --color-slate-100: #eceef0;
+  --color-slate-200: #d8d8d8;
+  --color-slate-300: #c3c5c8;
+  --color-slate-400: #999999;
+  --color-slate-500: #828282;
+  --color-slate-600: #5f6062;
+  --color-slate-700: #3d4a57;
+  --color-slate-800: #223344;
+  --color-slate-900: #172633;
+  --color-slate-950: #0e1b2a;
+  /* gráficos (distinguibles también por trazo y forma, no solo por color) */
+  --color-chart-1: #00703c;
+  --color-chart-2: #123556;
+  --color-chart-3: #d97706;
+  --color-chart-4: #7c3aed;
+  --color-chart-5: #0e7490;
+  --color-chart-6: #5f6062;
+  --color-chart-grid: #e3e6e8;
+  --color-chart-axis: #5f6062;
+  /* estado */
+  --color-flow-main: #5f6062;
+  --color-flow-stop: #b42318;
+  --color-flow-loop: #7c3aed;
+  --color-flow-ok: #00703c;
+  --color-notice: #92400e;
+  --color-notice-bg: #fef3c7;
+  --color-notice-fg: #451a03;
+  --color-sim-bg: #ede9fe;
+  --color-sim-fg: #4c1d95;
+}

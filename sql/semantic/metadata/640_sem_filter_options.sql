@@ -7,7 +7,7 @@ SELECT 'month' AS filter_name, CAST(month_start_date AS VARCHAR) AS filter_value
        CAST(row_number() OVER (ORDER BY month_start_date) AS INTEGER) AS sort_order
 FROM (SELECT DISTINCT month_start_date, month_name_es, year_number FROM dim_date)
 UNION ALL
-SELECT 'zone', zone_id, zone_name || ' (' || municipality || ')', NULL, CAST(row_number() OVER (ORDER BY zone_id) AS INTEGER)
+SELECT 'zone', zone_id, CASE WHEN zone_name = municipality THEN zone_name ELSE zone_name || ' (' || municipality || ')' END, NULL, CAST(row_number() OVER (ORDER BY zone_id) AS INTEGER)
 FROM dim_zone
 UNION ALL
 SELECT 'segment', g.v, g.v, NULL, g.o FROM (VALUES ('comercio', 1), ('oficinas', 2), ('vivienda', 3)) AS g(v, o)
